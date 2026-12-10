@@ -1,0 +1,8 @@
+# Triplet selection for the three-view protocol (proposal Sec. 2; scripts/select_triplets.py).
+# V2 and V3 are both targets of the scene's source V1 in the pair manifest.
+min_v2v3_m: 0.15       # V3 at least this far from V2, so the test measures 3D consistency, not copying
+tag_mass: 0.9          # tag the fewest Gaussians carrying this share of the rendered alpha in V2's mask
+share_min: 0.5         # a V3 pixel counts as covered when tagged Gaussians carry >= this share of its alpha
+min_tag_cover: 0.5     # keep V3 if tagged Gaussians cover at least this fraction of V3's mask
+min_mask_frac: 0.01    # V2 and V3 masks must cover at least 1% of the image (~5k px at 960x540)
+per_v3: all            # all: every (V2, V3) that passes; best: one V2 per V3, the highest tag cover

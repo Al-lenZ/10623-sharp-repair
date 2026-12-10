@@ -1,0 +1,5 @@
+# Translation bins in meters (after scale alignment). Bin i is [edges[i], edges[i+1]).
+edges: [0.0, 0.25, 0.5, 1.0]
+coverage:
+  alpha_threshold: 0.5    # pixel counts as covered when rendered alpha > this
+  min_coverage: 0.9       # drop targets (and cap the scene's translation) below this

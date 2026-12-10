@@ -1,0 +1,21 @@
+lpips_backbones: [alex, vgg]   # paper doesn't name one; report both
+dists:
+  impl: DISTS_pytorch
+  crosscheck: piq             # on ~20 pairs
+  crosscheck_pairs: 20
+also_report: [psnr, ssim]     # completeness only
+regions: [full, disocc, occl]  # disocc = labels 1+2 (mask_disocc.png); occl = label 1 (in-frustum occlusion)
+# Masked regions (eval/regions.py). A bbox crop is the whole image for >85% of pairs (masks touch
+# both borders), so: LPIPS = spatial map of the composite averaged in the region; DISTS, SSIM,
+# KID and the no-reference score on patches of the composite; PSNR over region pixels.
+masked_rule: spatial_lpips_and_patches
+patches:
+  size: 128
+  stride: 64                  # plus patches flush with the right/bottom borders
+  min_frac: 0.1               # keep a patch if >= 10% of it is in the region
+kid:
+  subset_size: 1000
+  subsets: 100
+nr_iqa: null                  # set from scripts/select_nr_iqa.py: musiq or clipiqa
+uncovered_alpha: 0.01         # alpha below this -> copy GT into the prediction
+eval_resolution: gt           # resize predictions to the GT resolution before scoring

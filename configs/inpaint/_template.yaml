@@ -1,0 +1,8 @@
+# One file per diffusion backbone, e.g. configs/inpaint/<backbone>.yaml.
+name: TODO
+model_id: TODO             # Hugging Face model id of the pretrained latent diffusion model
+dtype: float16
+num_inference_steps: 50
+guidance_scale: 1.0
+prompt: ""
+resolution: null           # null = backbone default

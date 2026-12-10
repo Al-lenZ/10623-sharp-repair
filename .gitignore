@@ -1,0 +1,32 @@
+# Data and outputs live on local disk / S3, never in git
+/data/
+/outputs/
+/checkpoints/
+/wandb/
+
+# Large binaries
+*.ply
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,15 @@
+# DL3DV-140 — main benchmark.
+name: dl3dv
+raw_root: data/raw/dl3dv
+processed_root: data/processed/dl3dv
+s3_prefix: raw/dl3dv
+source:
+  hf_repo: DL3DV/DL3DV-Benchmark
+  resolution: 960P
+expected_num_scenes: 140
+scale_method: median_depth_ratio  # s = median(SHARP depth / COLMAP depth) over visible sparse points
+scale_min_points: 50              # scenes with fewer usable sparse points are skipped
+pairs:
+  source_frame_rule: middle        # agreed 2026-11-18: index N // 2 of registered frames (by name)
+  targets_per_bin: 2               # highest COLMAP co-visibility with the source, then nearest
+                                   # in the sequence; coverage filter (bins.yaml) runs after SHARP

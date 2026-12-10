@@ -1,0 +1,16 @@
+# Experiment 4 — propagate inpainted content into 3D (Condition 3, exploratory).
+name: exp4_color_opt
+datasets: [dl3dv]
+manifest: manifests/dl3dv_v1.jsonl
+condition: colopt3d
+inputs_from: exp2_inpaint_2d
+optimize:
+  free_params: [colors]           # positions, scales, rotations, opacities and count stay fixed
+  steps: 25                       # oracle runs: longer runs overfit V2 and hurt held-out V3
+  lr: 0.01
+  anchor_weight: 3.0              # lambda in midway eq. 2
+  supervision_poses_per_scene: 4
+  holdout_poses_per_scene: 2
+seed: 0
+bins: configs/eval/bins.yaml
+metrics: configs/eval/metrics.yaml

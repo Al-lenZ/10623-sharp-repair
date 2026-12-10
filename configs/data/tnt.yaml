@@ -1,0 +1,17 @@
+# Tanks and Temples — replication of SHARP Table 1 (DISTS 0.122, LPIPS 0.421).
+name: tnt
+raw_root: data/raw/tnt
+processed_root: data/processed/tnt
+s3_prefix: raw/tnt
+source:
+  images_and_colmap: nerfbaselines/nerfbaselines-data  # HF dataset, tanksandtemples/
+  official_poses_and_alignment: https://www.tanksandtemples.org/download/
+scenes: [Barn, Caterpillar, Church, Courthouse, Ignatius, Meetingroom, Truck]
+# nerfbaselines images are undistorted; images/ is full resolution (1958x1085 for Ignatius),
+# images_2/ is downscaled x2. The paper scores on full-resolution GT, so use images/.
+images_dir: images
+scale_method: sim3_umeyama   # nerfbaselines centers -> official SfM centers ∘ SfM-to-LiDAR
+pairs:
+  view_set_size: 10
+  min_depth_overlap: 0.6     # approximated with SHARP source depth (deviation; see docs/results.md)
+  max_pairs: 512

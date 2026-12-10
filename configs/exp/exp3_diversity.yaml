@@ -1,0 +1,15 @@
+# Experiment 3 — sample diversity of generated regions.
+name: exp3_diversity
+datasets: [dl3dv]
+manifest: manifests/dl3dv_v1.jsonl
+condition: inpaint2d
+sharp_dir: outputs/exp1_dl3dv/sharp
+masks_dir: outputs/exp1_dl3dv/masks
+backbones:                        # one row per backbone; the dil 1 run is inpaint_sd15
+  - configs/inpaint/sd15_inpaint_dil0.yaml   # default since Exp 3b
+  - configs/inpaint/sd2_inpaint.yaml        # second backbone (SDXL dropped after a smoke test)
+num_samples: 8                    # K completions per mask; samples 0-1 use exp2's seeds (match up to GPU numerics)
+pairs_per_bin: 30                 # random subset per translation bin (seeded); null = all pairs
+seed: 0
+diversity: [pairwise_lpips, pixel_variance]
+bins: configs/eval/bins.yaml

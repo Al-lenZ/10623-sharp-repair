@@ -1,0 +1,8 @@
+# Disocclusion masks (proposal Step 1): forward-splat the source depth into the target and
+# z-test each sample against the target's rendered depth. See masking/forward_splat.py.
+alpha_min: 0.01        # target pixels below this alpha are uncovered and never masked (= metrics.yaml uncovered_alpha)
+depth_tol: 0.05        # relative depth tolerance of the z-test
+depth_window: 3        # target-depth min/max window for the z-test (absorbs blended depth at silhouettes)
+edge_tol: 0.05         # relative depth jump treated as a depth edge (no interpolation across it)
+max_supersample: 8     # cap on sub-samples per source pixel per axis (chosen from the magnification)
+min_area: 0            # drop mask components smaller than this many pixels; 0 = keep everything

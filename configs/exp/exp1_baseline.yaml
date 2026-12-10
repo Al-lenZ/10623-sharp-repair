@@ -1,0 +1,11 @@
+# Experiment 1 — SHARP baseline (Condition 1: regression only).
+name: exp1_baseline
+datasets: [tnt, dl3dv]
+condition: sharp
+sharp:
+  checkpoint: checkpoints/sharp_2572gikvuh.pt
+  render_color_space: linearRGB   # Gaussians are linear RGB; renderer converts output to sRGB
+paper_reference:
+  tnt: {dists: 0.122, lpips: 0.421}
+bins: configs/eval/bins.yaml
+metrics: configs/eval/metrics.yaml

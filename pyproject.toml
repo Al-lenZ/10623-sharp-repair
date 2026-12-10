@@ -1,0 +1,45 @@
+[project]
+name = "sharp_repair"
+version = "0.1.0"
+description = "Diffusion repair for single-image 3D Gaussian splatting (10-623 course project)."
+readme = "README.md"
+requires-python = ">=3.13"
+# Pins match apple/ml-sharp requirements.txt @ aed6527. SHARP itself is installed
+# separately from the submodule: `pip install -e third_party/ml-sharp`.
+dependencies = [
+  "torch==2.8.0",
+  "torchvision==0.23.0",
+  "numpy",
+  "scipy",
+  "pyyaml",
+  "pillow",
+  "imageio",
+  "plyfile",
+  "pandas",
+  "matplotlib",
+  "tqdm",
+]
+
+[project.optional-dependencies]
+eval = ["lpips", "DISTS_pytorch", "piq", "torchmetrics", "torch-fidelity", "pyiqa"]
+inpaint = ["diffusers", "transformers", "accelerate"]
+dev = ["pytest", "ruff", "pre-commit"]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra -q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["third_party", "notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

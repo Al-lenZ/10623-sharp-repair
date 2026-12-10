@@ -1,0 +1,20 @@
+# Second backbone (Exp 2/3/4): SDXL 1.0 inpainting (9-channel UNet, 2.6B), driven by the same
+# blended latent diffusion loop and protocol as sd15_inpaint_dil0.yaml: DDIM 50 steps from pure
+# noise in the mask (strength 1.0), empty prompt, no guidance, latent_dilate 0, same seeds.
+# The model card notes quality loss at strength 1.0; we keep it for parity with SD-1.5.
+name: sdxl
+model_id: diffusers/stable-diffusion-xl-1.0-inpainting-0.1
+revision: 115134f363124c53c7d878647567d04daf26e41e
+variant: fp16
+dtype: float16
+vae_dtype: float32          # SDXL's VAE overflows to NaN in float16
+scheduler: ddim             # deterministic given the seed (eta = 0); the repo ships Euler's config
+num_inference_steps: 50
+guidance_scale: 1.0         # empty prompt, as for SD-1.5
+prompt: ""
+negative_prompt: ""
+latent_dilate: 0
+masked_image: cells
+regenerate_alpha_below: 0.5
+pad_multiple: 64            # 960x540 -> 960x576, run at that size (SDXL size-conditioned on it)
+batch_size: 2               # samples per forward pass

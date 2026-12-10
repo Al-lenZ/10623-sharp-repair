@@ -1,0 +1,17 @@
+# Experiment 3b — does the model lack context? Variants of the Exp 3 run on the same 90 pairs
+# (30 per bin, seed 0) with the same seeds, so sample k starts from the same noise as Exp 3's.
+# Baseline: Exp 3's samples 0-1 (sd15). See docs/results.md.
+name: exp3b_context_ablation
+datasets: [dl3dv]
+manifest: manifests/dl3dv_v1.jsonl
+condition: inpaint2d
+sharp_dir: outputs/exp1_dl3dv/sharp
+masks_dir: outputs/exp1_dl3dv/masks
+backbones:
+  - configs/inpaint/sd15_inpaint_dil0.yaml
+  - configs/inpaint/sd15_inpaint_ctx.yaml
+  - configs/inpaint/sd15_inpaint_dil0_ctx.yaml
+num_samples: 2
+pairs_per_bin: 30
+seed: 0
+bins: configs/eval/bins.yaml

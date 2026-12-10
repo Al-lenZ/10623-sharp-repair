@@ -1,0 +1,18 @@
+# latent_dilate 1: the original Exp 2/3 runs (inpaint_sd15) and the Exp 3b baseline.
+# Stable Diffusion 1.5 inpainting (9-channel UNet), driven by our blended latent diffusion loop.
+# runwayml's original repo is gone; this is the community mirror, pinned to a commit.
+name: sd15
+model_id: stable-diffusion-v1-5/stable-diffusion-inpainting
+revision: 8a4288a76071f7280aedbdb3253bdb9e9d5d84bb
+variant: fp16
+dtype: float16
+scheduler: ddim             # deterministic given the seed (eta = 0)
+num_inference_steps: 50
+guidance_scale: 1.0         # empty prompt: classifier-free guidance would change nothing
+prompt: ""
+negative_prompt: ""
+latent_dilate: 1            # generated latent cells = mask max-pooled to 1/8, dilated by this
+masked_image: cells          # cells: grey the generated latent cells; pixels: grey only generated pixels
+regenerate_alpha_below: 0.5 # also generate (but don't keep) these pixels: low alpha renders dark
+pad_multiple: 64            # 960x540 -> 960x576; padded rows are generated, then cropped
+batch_size: 4               # samples per forward pass
